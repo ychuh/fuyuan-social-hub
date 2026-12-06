@@ -3,390 +3,890 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>富元旅行社 FUHYUAN TRAVEL｜1998 宜蘭羅東創立・日本慢旅與證件機票服務</title>
-  <link rel="stylesheet" href="./static/storefront.css" />
-  <script src="./static-demo-api.js"></script>
+  <title>富元旅行社｜社群自然流量、議題看板與舊客主動推廣總覽</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFE6;
+      --navy: #0F3554;
+      --navy-deep: #092238;
+      --gold: #C88A36;
+      --terracotta: #B84A27;
+      --line-green: #06C755;
+      --ink: #1C252C;
+      --muted: #5A6672;
+      --border: #E2DACD;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    body.large-font { font-size: 19px; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy-deep);
+    }
+    .brand-title {
+      font-family: "Noto Serif TC", "PMingLiU", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+    .btn-font {
+      border: 1px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-font.active {
+      background: var(--navy);
+      color: #FFF;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--navy-deep);
+      color: #FAF7F2;
+      border-radius: 10px;
+      padding: 40px 36px;
+      border-top: 4px solid var(--gold);
+      margin-bottom: 36px;
+    }
+    .hero-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: #E3BA78;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 2rem;
+      margin: 0 0 12px;
+      line-height: 1.35;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: #DCE4EC;
+      max-width: 820px;
+    }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      padding-top: 20px;
+    }
+    .meta-box {
+      background: rgba(255,255,255,0.06);
+      padding: 12px 16px;
+      border-radius: 6px;
+    }
+    .meta-label { font-size: 0.78rem; color: #BAC8D6; }
+    .meta-val { font-size: 1rem; font-weight: 700; color: #FFF; margin-top: 2px; }
+
+    /* Section */
+    section { margin-bottom: 48px; }
+    .sec-head {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .sec-kicker {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .sec-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.5rem;
+      margin: 4px 0 6px;
+      color: var(--navy-deep);
+    }
+    .sec-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card-warm {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--navy-deep);
+    }
+
+    /* Workflow Steps */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
+    .step-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .step-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.05em;
+    }
+    .step-title {
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin: 4px 0 8px;
+    }
+    .step-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-warm);
+      color: var(--navy-deep);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Interactive Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFF;
+      border-color: var(--navy);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* LINE 4-Quad Simulator */
+    .line-phone {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #E9EFF5;
+      border: 1px solid #C5D0DA;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .line-header {
+      background: var(--navy-deep);
+      color: #FFF;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+    .line-chat {
+      padding: 18px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bubble-bot {
+      background: #FFF;
+      border: 1px solid #D8E0E8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      max-width: 92%;
+    }
+    .bubble-user {
+      align-self: flex-end;
+      background: #D9F7BE;
+      border: 1px solid #B7EB8F;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .tag-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 3px;
+    }
+    .line-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #FFF;
+      border-top: 2px solid var(--gold);
+    }
+    .line-quad {
+      border: 0.5px solid var(--border);
+      background: #FFF;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .line-quad:hover, .line-quad.active {
+      background: var(--surface-warm);
+    }
+    .line-quad strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+    .line-quad span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Copy template box */
+    .copy-box {
+      background: #F9F6F0;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+      position: relative;
+    }
+    .btn-copy {
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: var(--navy);
+      color: #FFF;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn-copy:hover { background: var(--navy-deep); }
+
+    /* Swatch */
+    .swatch-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+  </style>
 </head>
 <body>
-
-<style>
-  #fyStaticDemoBar {
-    background: #092238; color: #FAF7F2; padding: 8px 14px; font-size: 13px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    flex-wrap: wrap; border-bottom: 2px solid #C88A36; font-family: "Noto Sans TC", sans-serif;
-  }
-  #fyStaticDemoBar .fy-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  #fyStaticDemoBar a { color: #FAF7F2; text-decoration: none; padding: 3px 8px; border: 1px solid rgba(255,255,255,0.24); border-radius: 4px; }
-  #fyStaticDemoBar a:hover { background: #C88A36; color: #092238; border-color: #C88A36; }
-  #fyStaticDemoBar button { background: #B84A27; color: #FFF; border: none; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
-  @media print { #fyStaticDemoBar { display: none !important; } }
-</style>
-<div id="fyStaticDemoBar">
-  <strong>富元靜態測試環境（資料存於本機瀏覽器）</strong>
-  <div class="fy-links">
-    <a href="./index.html">前台官網</a>
-    <a href="./admin.html">後台 ERP</a>
-    <a href="./proposal.html?code=ITN-JP-NGO05">行程建議書 PDF</a>
-    <a href="./guide.html?token=ejrarPV1w5671XiUH5Hhtsgo">隨身手冊</a>
-    <a href="./contract.html?token=55sQ65kSj57V1k8aasYI1Y76">電子契約</a>
-    <a href="./album.html?token=mwaG13EUlbgImd2AY9KtqA-j">完團回憶劇場</a>
-    <a href="./social-hub.html">社群管理總覽</a>
-    <a href="./brand/brand-showcase.html">品牌標誌</a>
-    <button type="button" onclick="window.FuYuanStaticDemo && window.FuYuanStaticDemo.reset()">重置測試資料</button>
-  </div>
-</div>
-
-  <!-- 頂部品牌導覽列（已徹底移除後台入口，改放醒目純向量官方社群按鈕） -->
-  <header class="site-header">
-    <div class="header-wrap">
-      <a href="./index.html" class="brand-link">
-        <img id="sfBrandLogo" src="./brand/logo-1998-gold-revival.svg" alt="富元旅行社標誌" class="brand-mark" />
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <svg width="42" height="42" viewBox="0 0 180 180" role="img" aria-label="富元旅行社標誌">
+          <rect x="6" y="6" width="168" height="168" rx="34" fill="#0F3554" stroke="#BC945B" stroke-width="4" />
+          <circle cx="129" cy="70" r="14" fill="#C88A36" />
+          <path d="M54 54 C74 36 116 36 126 54 C112 62 92 60 76 62 C68 63 62 72 60 88 C58 106 64 128 76 138 C56 136 44 114 46 86 C47 72 49 60 54 54 Z" fill="#FAF7F2" />
+          <path d="M74 88 C90 76 106 86 108 108 C110 124 98 138 82 140 C92 126 94 106 86 96 C81 90 76 90 74 88 Z" fill="#FAF7F2" />
+        </svg>
         <div>
-          <div class="brand-name-zh">富元旅行社</div>
-          <div class="brand-name-en">FUHYUAN TRAVEL SERVICE CO.</div>
+          <div class="brand-title">富元旅行社｜社群自然流量與主動推廣作業總覽</div>
+          <div class="brand-sub">FUHYUAN TRAVEL SERVICE CO. · 交觀甲第 5968 號 · 官方 LINE @rcl4844i</div>
         </div>
       </a>
 
-      <nav class="site-nav" aria-label="主要導覽">
-        <a href="#departures">近期確定開團</a>
-        <a href="#itineraries">日本精選路線</a>
-        <a href="#custom-group">獨立包團詢價</a>
-        <a href="#passport-services">機票證件與門市</a>
+      <nav class="nav-links" aria-label="頁面段落導覽">
+        <a href="#board-flow">議題看板流程</a>
+        <a href="#dual-axis">雙軸選題庫</a>
+        <a href="#social-kit">日系旅遊誌圖卡</a>
+        <a href="#line-quad">四大格 LINE 選單</a>
+        <a href="#crm-outreach">熟客三路喚醒</a>
+        <a href="#compliance">肖像與 Google 規範</a>
       </nav>
 
-      <div class="header-actions">
-        <div class="social-btn-group">
-          <a id="hdrLineLink" href="https://page.line.me/rcl4844i" target="_blank" rel="noopener noreferrer" class="social-vec-btn line-primary" aria-label="加入富元官方 LINE">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5c0 4.4-4 8-9 8-1.3 0-2.6-.2-3.7-.7L3 20.5l1.4-3.8C3.5 15.3 3 13.5 3 11.5c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>
-            <span>官方 LINE 專人諮詢</span>
-          </a>
-          <a id="hdrFbLink" href="https://www.facebook.com/fuyuantravel1998" target="_blank" rel="noopener noreferrer" class="social-vec-btn" aria-label="前往 Facebook 粉絲專頁">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            <span>FB</span>
-          </a>
-          <a id="hdrIgLink" href="https://www.instagram.com/fuyuantravel_luodong" target="_blank" rel="noopener noreferrer" class="social-vec-btn" aria-label="前往 Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-            <span>IG</span>
-          </a>
-        </div>
-        <button type="button" id="btnSfFont" class="btn-text-size" onclick="SF.toggleFont()">字級放大</button>
-      </div>
+      <button type="button" class="btn-font" id="btnFont" onclick="toggleFont()">長輩大字閱讀</button>
     </div>
   </header>
 
-  <!-- 主視覺區 -->
-  <section class="hero-section">
-    <div>
-      <div class="hero-eyebrow">1998 年宜蘭羅東創立 · 交通部觀光署核准甲種旅行社（交觀甲第 5968 號）</div>
-      <h1 class="hero-title">從蘭陽山海出發，<br />陪家人走一趟不趕路的風景。</h1>
-      <p class="hero-lead">
-        二十八年來，我們在國立羅東高中正對面一樓門市服務宜蘭鄉親。全站採「免預付・線上預約卡位」，送出後由熟悉現場的門市專員透過官方 LINE 為您確認機位與成團進度，安心零負擔。
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-kicker">富元社群管理統整靜態中心 ｜ 零廣告套路・在地信任・熟客回流</div>
+      <h1>把 28 年羅東門市口碑，轉化為每週穩定產出與熟客回流的社群系統</h1>
+      <p>
+        本頁面統整「富元旅行社社群管理」完整規劃：不依賴留言關鍵字套路、不走低價削價口號，而是結合「後台議題成效看板」、「50 / 50 雙軸選題」、「Social Kit v2 日系旅遊誌圖卡輪替」、「四大格極簡 LINE 選單」與「護照到期／零網址防詐簡訊三路喚醒」，讓店內人員每週一花 20 分鐘即可穩定運作。
       </p>
-      <div class="hero-cta-row">
-        <a href="#itineraries" class="btn-solid">瀏覽四大日本實景精選路線</a>
-        <a href="#departures" class="btn-secondary">查看近期確定開團梯次</a>
-        <a href="#custom-group" class="btn-secondary">公會與家族獨立包團詢價</a>
-      </div>
-    </div>
-
-    <div class="hero-visual-card">
-      <svg viewBox="0 0 460 220" width="100%" role="img" aria-label="蘭陽海岸與龜山島晨曦意象">
-        <rect width="460" height="220" rx="4" fill="#0F3554" />
-        <circle cx="352" cy="64" r="28" fill="#C88A36" opacity="0.88" />
-        <path d="M0 156 L86 156 C122 156 154 106 206 102 C244 99 272 122 298 130 C316 136 334 116 354 118 C372 120 386 142 404 156 L460 156 L460 220 L0 220 Z" fill="#1B4D76" />
-        <path d="M118 144 C150 112 184 104 212 104 C244 104 268 122 292 130" fill="none" stroke="#ECC078" stroke-width="2" opacity="0.7" />
-        <path d="M0 174 C76 158 152 160 228 174 C304 188 382 184 460 166 L460 220 L0 220 Z" fill="#FAF7F2" opacity="0.14" />
-        <line x1="28" y1="194" x2="432" y2="194" stroke="#C88A36" stroke-width="1" opacity="0.55" />
-        <text x="28" y="42" fill="#FAF7F2" font-size="13" letter-spacing="3" font-family="serif">GUISHAN DAWN · YILAN LUODONG</text>
-      </svg>
-      <div class="store-trust-facts">
-        <div class="trust-item">
-          <strong>28 年</strong>
-          <span>羅東公正路一樓門市</span>
+      <div class="hero-meta">
+        <div class="meta-box">
+          <div class="meta-label">實體門市與電話</div>
+          <div class="meta-val">羅東鎮公正路 353 號 1 樓｜03-961-6980</div>
         </div>
-        <div class="trust-item">
-          <strong>免預付卡位</strong>
-          <span>確認機位後再行收訂</span>
+        <div class="meta-box">
+          <div class="meta-label">官方 LINE 帳號</div>
+          <div class="meta-val">@rcl4844i（page.line.me/rcl4844i）</div>
         </div>
-        <div class="trust-item">
-          <strong>6 人成行</strong>
-          <span>羅東專車接送桃園機場</span>
+        <div class="meta-box">
+          <div class="meta-label">家人把關與防弊</div>
+          <div class="meta-val">外聘提案、僅管理員核准發佈與匯出簡訊</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">四大日本主打路線</div>
+          <div class="meta-val">熊本阿蘇・名古屋合掌村・東京河口湖・北海道</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 專區一（優先呈現）：近期確定開團（確定出發・招募團員中） -->
-  <section id="departures" class="content-section">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">專區一 · 確定出發梯次</div>
-        <h2 class="section-title">近期確定開團（確定出發・招募團員中）</h2>
-        <p class="section-desc">以下為已排定確切出發日期並正在招募團員之梯次，清楚公開目前報名人數與剩餘席次。</p>
+    <!-- 一、後台議題看板五步驟流程 -->
+    <section id="board-flow">
+      <div class="sec-head">
+        <div class="sec-kicker">WORKFLOW 01</div>
+        <h2 class="sec-title">後台「社群議題與成效看板」五步驟協作流程</h2>
+        <p class="sec-desc">讓所有人都能提供素材，但對外發文與顧客轉換由家人把關，並用 7 天數據篩出真正有效的在地貼文。</p>
       </div>
-    </div>
-
-    <div class="positioning-notice">
-      <strong>報名流程說明：</strong>線上登記採「免預付卡位」，無須於網頁輸入信用卡號；送出預約單後，請點擊畫面按鈕加入富元官方 LINE，待專人確認機位保留無誤後再通知匯款或刷卡收訂。
-    </div>
-
-    <div class="clean-table-wrap">
-      <table class="site-table">
-        <thead>
-          <tr>
-            <th>出發與回程日期</th>
-            <th>團號與行程名稱</th>
-            <th>隨團領隊</th>
-            <th>宜蘭羅東接駁方式</th>
-            <th>招募進度與席次</th>
-            <th>每人團費</th>
-            <th>免預付預約</th>
-          </tr>
-        </thead>
-        <tbody id="sfDeparturesBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 專區二（明確區分定位）：四大日本實景精選與歷年路線參考 -->
-  <section id="itineraries" class="content-section">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">專區二 · 日本深度慢旅與包團路線參考</div>
-        <h2 class="section-title">日本四大精選與歷年路線參考（熊本・名古屋・東京・北海道實景路線）</h2>
-        <p class="section-desc">並列原價與早鳥成團優惠價；2 至 5 人散客可協助代訂優質同業保證成團梯次，滿 6 人或公會滿 16 人即可依指定日期獨立包團並安排羅東專車接機。</p>
+      <div class="flow-steps">
+        <div class="step-box">
+          <div class="step-num">步驟 01</div>
+          <div class="step-title">雙軸提案與收集</div>
+          <p class="step-text">任何人皆可依 50/50 雙軸新增議題列，或由哥哥帶團回傳無人物干擾之空景餐宿實拍素材。</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">步驟 02</div>
+          <div class="step-title">一鍵產出日系圖卡</div>
+          <p class="step-text">套用 Social Kit v2 生成 1080×1350 十頁 IG 輪播、LINE 方圖與限動圖檔，草稿自動標記「待確認」。</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">步驟 03</div>
+          <div class="step-title">家人審核把關放行</div>
+          <p class="step-text">外聘 OP 或企劃完成後點「送審」；僅老闆、爸爸與哥哥（admin）可點「核准放行發佈」。</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">步驟 04</div>
+          <div class="step-title">專屬追蹤碼歸因</div>
+          <p class="step-text">每篇議題自動配發官網追蹤參數（/?ref_post=ID），客人線上預約卡位時自動累計轉換單數。</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">步驟 05</div>
+          <div class="step-title">滿 7 天回填成效</div>
+          <p class="step-text">發佈滿 7 天亮燈提醒回填 IG 收藏、FB 互動與 LINE 點擊，挑出高收藏贏家作每月小額在地助推。</p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="sf-combo-filters">
-      <div class="clean-filter-bar" id="sfRegionFilter" style="border-bottom:none;">
-        <button type="button" class="filter-link active" data-region="ALL" onclick="SF.filterRegion('ALL')">全部路線</button>
-        <button type="button" class="filter-link" data-region="日本九州" onclick="SF.filterRegion('日本九州')">九州熊本・由布院</button>
-        <button type="button" class="filter-link" data-region="日本北陸" onclick="SF.filterRegion('日本北陸')">名古屋・白川鄉北陸</button>
-        <button type="button" class="filter-link" data-region="日本關東" onclick="SF.filterRegion('日本關東')">東京・富士山河口湖</button>
-        <button type="button" class="filter-link" data-region="日本北海道" onclick="SF.filterRegion('日本北海道')">北海道函館・小樽</button>
-        <button type="button" class="filter-link" data-region="日本東北" onclick="SF.filterRegion('日本東北')">日本東北奧入瀨</button>
-        <button type="button" class="filter-link" data-region="東南亞精選" onclick="SF.filterRegion('東南亞精選')">東南亞避寒</button>
+    <!-- 二、50/50 雙軸選題庫 -->
+    <section id="dual-axis">
+      <div class="sec-head">
+        <div class="sec-kicker">CONTENT STRATEGY</div>
+        <h2 class="sec-title">50 / 50 雙軸自然流量選題架構（不玩留言關鍵字套路）</h2>
+        <p class="sec-desc">一半內容解決宜蘭人出國的真實剛需，一半內容展現富元日本四線慢旅與微包團實力，乾淨引導至個人主頁官網與官方 LINE。</p>
       </div>
-      <div class="sf-filter-selects">
-        <select id="sfMonthFilter" class="form-select" aria-label="篩選出發月份" onchange="SF.applyComboFilter()">
-          <option value="ALL">全部適遊月份</option>
-          <option value="1月">1 月出發</option>
-          <option value="2月">2 月出發</option>
-          <option value="3月">3 月（賞櫻初春）</option>
-          <option value="4月">4 月（立山春櫻）</option>
-          <option value="5月">5 月（新綠慢遊）</option>
-          <option value="7月">7 月（暑假親子）</option>
-          <option value="8月">8 月（避暑花田）</option>
-          <option value="10月">10 月（東北紅葉）</option>
-          <option value="11月">11 月（九州楓紅）</option>
-          <option value="12月">12 月（冬雪名湯）</option>
-        </select>
-        <select id="sfThemeFilter" class="form-select" aria-label="篩選旅遊主題" onchange="SF.applyComboFilter()">
-          <option value="ALL">全部旅遊主題</option>
-          <option value="溫泉慢旅">溫泉慢旅</option>
-          <option value="孝親平緩">孝親平緩</option>
-          <option value="家庭親子">家庭親子</option>
-          <option value="公會考察">公會考察</option>
-        </select>
+      <div class="grid-2">
+        <div class="card">
+          <h3>軸線一（50%）：宜蘭人出國實用剛需</h3>
+          <ul>
+            <li><strong>羅東人辦護照指南</strong>：首次申辦戶所限制 vs 過期換發、急件與效期不足 180 天，為何在羅東高中對面專人核對免請假北上最省時（標準牌價 NT$1,700，購票參團加辦折 NT$100）。</li>
+            <li><strong>宜蘭往返桃園機場接駁比一比</strong>：九人座包車到府接送 vs 國道客運轉乘，三代同行與長輩帶大件行李的真實成本與體力分析。</li>
+            <li><strong>同業保證出團價差與隱性陷阱拆解</strong>：客觀說明可樂、雄獅、東南團體在羅東門市代訂享相同牌價與專人協助，避免長輩自己網購搞錯拼音或漏保旅責險。</li>
+            <li><strong>日本入境 Visit Japan Web 與退稅新制圖解</strong>：買機票即免費附贈的《2 至 3 頁航點乾貨指南 PDF》精選片段，自然展示門市專業度。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>軸線二（50%）：日本四大主力路線與微包團招牌</h3>
+          <ul>
+            <li><strong>九州熊本・阿蘇由布院慢旅五日</strong>：航程短、草原平緩與洋式雙床溫泉房，專攻三代同堂孝親首選（早鳥 NT$43,800）。</li>
+            <li><strong>名古屋昇龍道・白川鄉合掌村五日</strong>：解決自由行轉乘濃飛巴士搶票與拉行李困擾，滿 6 人可指定日期羅東專車接機（早鳥 NT$46,800）。</li>
+            <li><strong>東京富士山河口湖・箱根五日</strong>：入住湖畔溫泉旅宿拍逆富士晨景，兼顧親子與攝影族群（早鳥 NT$42,800）。</li>
+            <li><strong>北海道函館夜景・洞爺小樽五日</strong>：煤氣燈運河雪景與螃蟹會席，主攻宜蘭商業公會與秋冬家族包團（早鳥 NT$49,800）。</li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class="positioning-notice warm">
-      <strong>報名與聯營合規提醒：</strong>本區清楚標示「富元自組企劃團體」或「同業聯營／代售優質成團梯次」，全線均依法簽訂交通部觀光署《國外旅遊定型化契約》並揭露完整費用包含與不含明細。
-    </div>
-
-    <div id="sfItinerariesGrid" class="tour-cards-grid"></div>
-  </section>
-
-  <!-- 專區三（V4 新增）：公會／企業／家族獨立包團・專屬線上詢價單 -->
-  <section id="custom-group" class="content-section">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">專區三 · 滿 6 人微包團 ／ 滿 16 人公會企業專案</div>
-        <h2 class="section-title">公會、企業與家族獨立包團・專屬線上詢價單</h2>
-        <p class="section-desc">不必遷就散客併團步調：無論是三代同堂孝親小包團，或宜蘭在地商業同業公會、農漁會、教職員年度考察，皆可量身規劃 A／B 雙方案並提供羅東門市專車往返桃園機場。</p>
+    <!-- 三、Social Kit v2 日系旅遊誌視覺與輪替 -->
+    <section id="social-kit">
+      <div class="sec-head">
+        <div class="sec-kicker">SOCIAL KIT V2</div>
+        <h2 class="sec-title">日系旅遊誌視覺系統：4 款封面骨架 × 5 款底片濾鏡（20 種輪替組合）</h2>
+        <p class="sec-desc">封面統一使用思源宋體（72–116px）、內文思源黑體（34–46px），同組十頁輪播統一濾鏡影調並交替版面；系統自動記憶上一篇代碼避免連續撞版。</p>
       </div>
-    </div>
 
-    <div class="custom-group-card">
-      <form id="sfCustomGroupForm" onsubmit="SF.submitCustomGroupInquiry(event)">
-        <div class="cg-grid">
-          <div class="field-group">
-            <label for="cgOrgName">單位、公會或家族名稱 *</label>
-            <input type="text" id="cgOrgName" class="form-input" maxlength="60" required placeholder="例如：宜蘭縣商業公會 ／ 羅東林氏家族孝親團" />
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" onclick="switchKitTab('layouts', this)">四款封面骨架（L01–L04）</button>
+        <button type="button" class="tab-btn" onclick="switchKitTab('filters', this)">五款底片濾鏡（F01–F05）</button>
+        <button type="button" class="tab-btn" onclick="switchKitTab('pages', this)">IG 十頁輪播角色分配（P01–P10）</button>
+        <button type="button" class="tab-btn" onclick="switchKitTab('schedule', this)">每週一三五日固定排程</button>
+      </div>
+
+      <div id="tab-layouts" class="tab-panel active">
+        <div class="grid-4">
+          <div class="card">
+            <h3>L01 滿版直排</h3>
+            <p>全幅風景實拍加上置中思源宋體直排題名，角落低調標示富元旅行社。</p>
+            <p class="sec-desc">適用：合掌村遠山、富士山倒影、阿蘇草千里等具天空留白之大景。</p>
           </div>
-          <div class="field-group">
-            <label for="cgContactName">聯絡人姓名 *</label>
-            <input type="text" id="cgContactName" class="form-input" maxlength="40" required placeholder="請輸入聯絡人姓名" />
+          <div class="card">
+            <h3>L02 留白相框</h3>
+            <p>溫潤米白底（#F7F4ED）襯托單張精選照片相框，下方橫排標題與天數。</p>
+            <p class="sec-desc">適用：飛驒高山三之町木造古街、熊本城、百選溫泉名宿外觀。</p>
           </div>
-          <div class="field-group">
-            <label for="cgPhone">聯絡電話 *</label>
-            <input type="text" id="cgPhone" class="form-input" maxlength="25" required placeholder="09xx-xxx-xxx 或市話" />
+          <div class="card">
+            <h3>L03 分割書封</h3>
+            <p>左側 30% 米白留白放直排題名，右側 70% 滿版直幅景色，乾淨如旅遊書封。</p>
+            <p class="sec-desc">適用：小樽運河煤氣燈街景、奧入瀨溪流步道、雪國巷弄。</p>
           </div>
-          <div class="field-group">
-            <label for="cgPax">預計出遊人數 *</label>
-            <input type="number" id="cgPax" class="form-input" value="16" min="4" max="300" required />
-          </div>
-          <div class="field-group">
-            <label for="cgMonth">預計出發月份或檔期</label>
-            <input type="text" id="cgMonth" class="form-input" maxlength="30" placeholder="例如：2027 年 3 月中旬（五天四夜）" />
-          </div>
-          <div class="field-group">
-            <label for="cgRegion">想去地區</label>
-            <select id="cgRegion" class="form-select">
-              <option value="日本九州（熊本・阿蘇・由布院）">日本九州（熊本・阿蘇・由布院）</option>
-              <option value="日本中部北陸（名古屋・白川鄉合掌村・高山）">日本中部北陸（名古屋・白川鄉合掌村・高山）</option>
-              <option value="日本關東（東京・富士山河口湖・箱根）">日本關東（東京・富士山河口湖・箱根）</option>
-              <option value="日本北海道（函館・洞爺湖・小樽運河）">日本北海道（函館・洞爺湖・小樽運河）</option>
-              <option value="日本東北（仙台・奧入瀨溪流・銀山溫泉）">日本東北（仙台・奧入瀨溪流・銀山溫泉）</option>
-              <option value="東南亞或其他客製航線">東南亞或其他客製航線</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="cgBudget">每人參考預算區間</label>
-            <select id="cgBudget" class="form-select">
-              <option value="NT$ 40,000 - 46,000 / 人（精選溫泉標準版）">NT$ 40,000 - 46,000 / 人（精選溫泉標準版）</option>
-              <option value="NT$ 46,000 - 55,000 / 人（百選名宿和牛尊榮版）">NT$ 46,000 - 55,000 / 人（百選名宿和牛尊榮版）</option>
-              <option value="NT$ 30,000 - 39,000 / 人（輕旅行或東南亞五星）">NT$ 30,000 - 39,000 / 人（輕旅行或東南亞五星）</option>
-              <option value="請富元提供 A/B 雙方案比價建議">請富元提供 A/B 雙方案比價建議</option>
-            </select>
-          </div>
-          <div class="field-group" style="display:flex; align-items:flex-end;">
-            <label style="display:flex; align-items:center; gap:0.55rem; cursor:pointer; background:#F8F5EE; border:1px solid var(--sf-line); padding:0.65rem 0.9rem; border-radius:4px; width:100%; font-weight:600; color:var(--sf-navy-deep);">
-              <input type="checkbox" id="cgBriefing" style="width:18px; height:18px;" />
-              <span>需請富元負責人攜帶紙本企劃書至公會／單位現場簡報</span>
-            </label>
-          </div>
-          <div class="field-group" style="grid-column:1/-1;">
-            <label for="cgNotes">餐宿偏好、長輩行動協助或考察參訪需求備註</label>
-            <textarea id="cgNotes" class="form-textarea" rows="2" maxlength="300" placeholder="例如：全程指定洋室雙床房、3位不吃牛肉、晚宴需備公會紅布條與清酒、羅東高中對面門市集合專車接機"></textarea>
+          <div class="card">
+            <h3>L04 雜誌刊首</h3>
+            <p>上方大標題搭配期刊編號（FUHYUAN TRAVEL | VOL.XX），下方配實景圖。</p>
+            <p class="sec-desc">適用：東京箱根雙城企劃、商業公會考察專刊、四季總覽。</p>
           </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
-          <button type="submit" class="btn-solid">送出獨立包團專屬詢價單（免預付・專人規劃回覆）</button>
-        </div>
-      </form>
-      <div id="cgResultBox" class="booking-result-box"></div>
-    </div>
-  </section>
-
-  <!-- 護照簽證代辦 ＆ 機票代訂常設收費專區（由後台資料庫動態載入） -->
-  <section id="passport-services" class="content-section">
-    <div class="section-head">
-      <div>
-        <div class="section-kicker">羅東門市常設服務 · 在地專人審件</div>
-        <h2 class="section-title">國際機票代訂（贈航點乾貨指南）與護照簽證專人代辦</h2>
-        <p class="section-desc">門市位於國立羅東高中正對面一樓，專人核對照片規格與護照英文拼音，免請假往返台北領務局排隊；委託代訂國際機票免費附贈《富元航點交通美食與入境乾貨指南》，參團或購票貴賓同單加辦證件再享折抵 100 元回饋。</p>
       </div>
-    </div>
 
-    <div class="service-split">
-      <div>
-        <div class="clean-table-wrap">
-          <table class="site-table">
+      <div id="tab-filters" class="tab-panel">
+        <div class="grid-3">
+          <div class="card">
+            <h3>F01 琥珀底片（Amber Film）</h3>
+            <p>溫潤暖褐與夕陽金調，專門用於秋楓山林、黃昏古街與木造老店；嚴禁套用於冬季雪景。</p>
+            <div class="swatch-row">
+              <div class="swatch" style="background:#9B502D"></div>
+              <div class="swatch" style="background:#D6A168"></div>
+              <div class="swatch" style="background:#F1E0C7"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>F02 暗調奢華（Dark Luxury）</h3>
+            <p>低飽和沉穩炭褐與暖金，適合函館百萬夜景、都會天際線與精品溫泉會席旅宿。</p>
+            <div class="swatch-row">
+              <div class="swatch" style="background:#332F2A"></div>
+              <div class="swatch" style="background:#81705D"></div>
+              <div class="swatch" style="background:#D7BB91"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>F03 雪國霧藍（Snow Blue）</h3>
+            <p>清透冷霧藍與雪白柔亮，專為北海道小樽運河冬雪、白川鄉點燈與立山雪牆調校。</p>
+            <div class="swatch-row">
+              <div class="swatch" style="background:#405A70"></div>
+              <div class="swatch" style="background:#B8CAD3"></div>
+              <div class="swatch" style="background:#F8F7F2"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>F04 森系墨綠（Forest Film）</h3>
+            <p>靜謐深林綠與大地米灰，適合阿蘇草千里、夏日森林湖泊、山嵐與苔庭古寺。</p>
+            <div class="swatch-row">
+              <div class="swatch" style="background:#253B32"></div>
+              <div class="swatch" style="background:#819077"></div>
+              <div class="swatch" style="background:#E8E3D5"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>F05 奶油日光（Soft Daylight）</h3>
+            <p>柔和晨光粉米與淺暖調，適用春季賞櫻、三代親子慢遊與晴朗海濱渡假路線。</p>
+            <div class="swatch-row">
+              <div class="swatch" style="background:#A58A88"></div>
+              <div class="swatch" style="background:#E5CDC0"></div>
+              <div class="swatch" style="background:#F3E8D9"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-pages" class="tab-panel">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
-                <th>辦理項目</th>
-                <th>政府規費</th>
-                <th>代辦服務費</th>
-                <th>門市實收總價</th>
-                <th>預估工作天與應備文件</th>
+                <th>頁次</th>
+                <th>固定頁面角色</th>
+                <th>內容與排版規範（禁止添加未核准景點與價格）</th>
               </tr>
             </thead>
-            <tbody id="sfServicesBody"></tbody>
+            <tbody>
+              <tr><td><strong>P01</strong></td><td>封面</td><td>僅放目的地、天數與富元品牌三元素；於 L01–L04 中選用並避開上篇重複</td></tr>
+              <tr><td><strong>P02</strong></td><td>行程亮點</td><td>3 至 5 項實際核實亮點，採米白留白圖文四格或雙欄呈現</td></tr>
+              <tr><td><strong>P03</strong></td><td>路線與節奏概覽</td><td>清晰時間軸與停靠順序（例如：桃園 → 名古屋 → 高山 → 白川鄉 → 名古屋）</td></tr>
+              <tr><td><strong>P04–P08</strong></td><td>DAY 1 至 DAY 5 故事</td><td>逐日交替使用實景主導、左右圖文分割、留白相框與餐宿特色頁，絕不十張同底圖</td></tr>
+              <tr><td><strong>P09</strong></td><td>出發與費用資訊</td><td>確定販售顯示原價與早鳥價；尚在草稿或未核准時強制顯示「團費歡迎洽詢」與「行程提案・待確認」</td></tr>
+              <tr><td><strong>P10</strong></td><td>品牌結尾與洽詢</td><td>富元旅行社有限公司・03-961-6980・官方 LINE @rcl4844i（page.line.me/rcl4844i）</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
 
-      <!-- 免預付線上預約證件收件／機票查價表單 -->
-      <div class="booking-form-card">
-        <h3>免預付・線上預約門市收件／機票查價</h3>
-        <p style="margin:0 0 1.1rem; font-size:0.88rem; color:var(--sf-muted);">
-          填妥送出即取得預約單號，無須線上刷卡預付；送出後可一鍵加入富元官方 LINE 對接門市專員。
-        </p>
-        <form id="sfServiceForm" onsubmit="SF.submitServiceBooking(event)">
-          <div class="field-group">
-            <label for="svcSelect">預約服務項目 *</label>
-            <select id="svcSelect" class="form-select" onchange="SF.updateServiceEstimate()" required></select>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
-            <div class="field-group">
-              <label for="svcName">聯絡人姓名 *</label>
-              <input type="text" id="svcName" class="form-input" maxlength="40" required placeholder="請輸入姓名" />
-            </div>
-            <div class="field-group">
-              <label for="svcPhone">聯絡電話 *</label>
-              <input type="text" id="svcPhone" class="form-input" maxlength="25" required placeholder="09xx-xxx-xxx" />
-            </div>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
-            <div class="field-group">
-              <label for="svcQty">辦理件數／人數 *</label>
-              <input type="number" id="svcQty" class="form-input" value="1" min="1" max="50" oninput="SF.updateServiceEstimate()" required />
-            </div>
-            <div class="field-group">
-              <label>門市參考總額（現場或確認後收款）</label>
-              <input type="text" id="svcEstTotal" class="form-input" readonly style="background:#F7F4EE; font-weight:700; color:var(--sf-navy);" />
-            </div>
-          </div>
-          <div class="field-group">
-            <label for="svcNotes">預計來店時間或航班需求備註</label>
-            <textarea id="svcNotes" class="form-textarea" rows="2" maxlength="300" placeholder="例如：週四下午五點接小孩順路送件，或查詢東京五日長榮機票"></textarea>
-          </div>
-          <button type="submit" class="btn-solid" style="width:100%;">免費送出預約單（不預收訂金）</button>
-        </form>
-        <div id="svcResultBox" class="booking-result-box"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 行程詳情與免預付線上預約彈出視窗 -->
-  <div class="sf-modal-backdrop" id="sfTourModal">
-    <div class="sf-modal">
-      <div class="sf-modal-head">
-        <strong id="sfModalHeaderTitle">行程詳細內容與免預付預約卡位</strong>
-        <button type="button" onclick="SF.closeTourModal()" style="background:none; border:1px solid rgba(255,255,255,0.4); color:#FFF; padding:0.25rem 0.65rem; border-radius:4px; cursor:pointer;">關閉視窗</button>
-      </div>
-      <div class="sf-modal-body" id="sfModalContent"></div>
-    </div>
-  </div>
-
-  <!-- 右下常駐社群導流浮動列（純向量 SVG） -->
-  <aside class="floating-social-dock" aria-label="社群快速聯繫">
-    <a id="dockLineLink" href="https://page.line.me/rcl4844i" target="_blank" rel="noopener noreferrer" class="dock-link dock-line">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5c0 4.4-4 8-9 8-1.3 0-2.6-.2-3.7-.7L3 20.5l1.4-3.8C3.5 15.3 3 13.5 3 11.5c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>
-      <span>官方 LINE 諮詢</span>
-    </a>
-    <a id="dockFbLink" href="https://www.facebook.com/fuyuantravel1998" target="_blank" rel="noopener noreferrer" class="dock-link">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-      <span>Facebook 專頁</span>
-    </a>
-  </aside>
-
-  <!-- 頁尾門市與法規資訊（零後台連結） -->
-  <footer id="store-location" class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <h4>富元旅行社有限公司 · FUHYUAN TRAVEL SERVICE CO.</h4>
-        <div class="footer-meta" id="sfFooterMeta">
-          服務理念：誠信第一・服務第一・品質第一 ｜ 門市地址：宜蘭縣羅東鎮公正路 353 號 1 樓（國立羅東高級中學正對面）<br />
-          服務電話：03-961-6980 ｜ 傳真：03-9610583 ｜ 官方 LINE：@rcl4844i（https://page.line.me/rcl4844i）<br />
-          代表人：陳負責人 ｜ 交通部觀光署甲種旅行業執照：交觀甲第 5968 號（註冊編號 596800） ｜ 品保協會會員編號：宜 0028 號 ｜ 統一編號：16409828<br />
-          保險保障：旅行業責任保險（意外死亡及失能 NT$ 500 萬、意外醫療 NT$ 20 萬）及足額旅行業履約保證保險齊備
+      <div id="tab-schedule" class="tab-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>固定時段</th>
+                <th>固定欄目</th>
+                <th>對應產出規格</th>
+                <th>導流與業務目標</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>每週一 12:15</strong></td>
+                <td>日本四大路線十頁輪播專刊</td>
+                <td>IG 10 張 1080×1350 PNG ＋ 限動 3 格</td>
+                <td>主攻 30–55 歲孝親子女，點擊主頁官網預約卡位</td>
+              </tr>
+              <tr>
+                <td><strong>每週三 18:30</strong></td>
+                <td>同業保證出團 ＋ 機票乾貨與辦證</td>
+                <td>L02/L04 單圖 ＋ Google 商家最新動態</td>
+                <td>推廣訂機票送《航點乾貨 PDF》與羅東專人核對辦護照</td>
+              </tr>
+              <tr>
+                <td><strong>每週五 11:30</strong></td>
+                <td>近期確定開團「成團差額與早鳥價」</td>
+                <td>LINE 1080×1080 方圖 ＋ 大字推播文案</td>
+                <td>公開「確定出發、僅餘 X 席」，推促觀望熟客報名</td>
+              </tr>
+              <tr>
+                <td><strong>每週日 09:30</strong></td>
+                <td>領隊日本空景餐宿實拍 ＋ 評論邀請</td>
+                <td>L03 分割書封配純風景餐宿照片</td>
+                <td>累積真實帶團口碑與 Google 地圖在地評價</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="footer-meta" style="text-align:right;">
-        <div style="margin-bottom:0.65rem;">全團依法足額投保旅行業責任保險與履約保證保險</div>
-        <div class="social-btn-group" style="justify-content:flex-end;">
-          <a id="ftrLineLink" href="https://page.line.me/rcl4844i" target="_blank" rel="noopener noreferrer" class="social-vec-btn line-primary">官方 LINE</a>
-          <a id="ftrFbLink" href="https://www.facebook.com/fuyuantravel1998" target="_blank" rel="noopener noreferrer" class="social-vec-btn">Facebook</a>
-          <a id="ftrIgLink" href="https://www.instagram.com/fuyuantravel_luodong" target="_blank" rel="noopener noreferrer" class="social-vec-btn">Instagram</a>
+    </section>
+
+    <!-- 四、極簡四大格官方 LINE 選單互動模擬 -->
+    <section id="line-quad">
+      <div class="sec-head">
+        <div class="sec-kicker">LINE OA @rcl4844i</div>
+        <h2 class="sec-title">極簡「四大格」官方 LINE 圖文選單與點擊自動破冰貼標</h2>
+        <p class="sec-desc">放棄複雜的六宮格或九宮格，針對宜蘭長輩與孝親子女設計四大字格，點擊任意格即可自動貼標並引導至官網對應專區。（請點擊下方四格實際試用）</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="line-phone">
+          <div class="line-header">
+            <strong>富元旅行社官方帳號 (@rcl4844i)</strong>
+            <span>長輩友善大字版</span>
+          </div>
+          <div class="line-chat" id="lineChatBox">
+            <div class="bubble-bot">
+              歡迎來到富元旅行社（羅東高中正對面公正路 353 號 1 樓）。請直接點選下方四個大按鈕，系統會立即為您送上對應資訊與專人服務。
+              <div class="tag-pill">自動歡迎訊息</div>
+            </div>
+          </div>
+          <div class="line-menu-grid">
+            <button type="button" class="line-quad active" onclick="selectLineQuad(0, this)">
+              <strong>近期確定開團</strong>
+              <span>查看已成團與早鳥席次</span>
+            </button>
+            <button type="button" class="line-quad" onclick="selectLineQuad(1, this)">
+              <strong>精選路線與包團</strong>
+              <span>熊本・名古屋・東京・北海道</span>
+            </button>
+            <button type="button" class="line-quad" onclick="selectLineQuad(2, this)">
+              <strong>護照簽證與機票</strong>
+              <span>訂機票贈航點乾貨指南</span>
+            </button>
+            <button type="button" class="line-quad" onclick="selectLineQuad(3, this)">
+              <strong>羅東門市與專人</strong>
+              <span>03-961-6980・公會專線</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-warm">
+          <h3>四大格自動化分流與破冰邏輯</h3>
+          <p><strong>1. 近期確定開團：</strong>點擊後系統自動為該好友貼上標籤 <code>關注確定出團</code>，立即回傳近期已達門檻之梯次與早鳥價，並附上官網「免預付預約卡位」連結。</p>
+          <p><strong>2. 精選路線與包團：</strong>貼上 <code>興趣_日本自由行或包團</code>，推播熊本、名古屋、東京、北海道經典路線與 6 人羅東專車接機介紹；若回覆人數超過 15 人，立即通知爸爸跟進公會或家族包團。</p>
+          <p><strong>3. 護照簽證與機票：</strong>貼上 <code>證件機票需求</code>，清楚告知成人護照一般件標準價 NT$1,700（購票或參團加辦折 NT$100）及「買機票免費附贈《航點乾貨指南 PDF》」，免跑台北最省時。</p>
+          <p><strong>4. 羅東門市與專人：</strong>顯示羅東高中正對面公正路 353 號 1 樓街景指引、市話 03-961-6980 與平日營業時間，長輩也能直接按語音或打電話找熟識專員。</p>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 五、熟客到期與舊客三路主動推廣 -->
+    <section id="crm-outreach">
+      <div class="sec-head">
+        <div class="sec-kicker">CRM RETENTION</div>
+        <h2 class="sec-title">「熟客到期與舊客喚醒」三路主動推廣系統</h2>
+        <p class="sec-desc">從加密客戶資料庫自動分流三組高轉換名單；其中未加 LINE 舊客採「70 字內零網址地標信任簡訊」，確保 100% 不被電信防詐系統攔截。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>清單 A：護照不足半年／已過期熟客</h3>
+          <p>後台自動篩出效期不足 180 天或已過期熟客，一鍵複製一對一 LINE 提醒（含來店領新護照免費套透明保護套、順口邀請 Google 地圖評價）。</p>
+          <div class="copy-box" id="tplA">林先生您好，我是羅東高中對面的富元旅行社。檢視您的護照效期即將低於半年，近期若有出國計畫建議提前換發（一般件 1,700 元，購票參團加辦再折 100 元），免跑台北領件時還會替您套好透明保護套。歡迎隨時回覆為您核對效期。</div>
+          <button type="button" class="btn-copy" onclick="copyText('tplA', this)">複製清單 A 提醒範本</button>
+        </div>
+
+        <div class="card">
+          <h3>清單 B：已加 LINE 歷史開票與參團熟客</h3>
+          <p>針對曾連續回購機票或參加過富元團體的熟客與公會窗口，依過往偏好路線發送當季早鳥或微包團問候。</p>
+          <div class="copy-box" id="tplB">陳理事長您好，這季我們整理了日本名古屋合掌村與九州熊本兩條步調比較平緩的溫泉路線，滿 6 人就可以從羅東門市派專車接送到桃園機場。把完整六段式行程表放在官方帳號了，有需要幫長輩或公會同仁規劃時跟我說一聲。</div>
+          <button type="button" class="btn-copy" onclick="copyText('tplB', this)">複製清單 B 問候範本</button>
+        </div>
+
+        <div class="card">
+          <h3>清單 C：有手機但未加 LINE 舊客（零網址簡訊）</h3>
+          <p>僅限管理員（admin）可匯出三竹／互動資通 CSV；嚴格不放任何網址連結，以羅東高中對面地標與市話建立信任，客人加 LINE 後點一下即移出名單。</p>
+          <div class="copy-box" id="tplC">【富元旅行社】羅東高中正對面老店問候，您的護照與出國服務皆可就近交辦，免跑台北。歡迎搜尋官方LINE：@rcl4844i 或電洽 03-9616980</div>
+          <button type="button" class="btn-copy" onclick="copyText('tplC', this)">複製清單 C 零網址簡訊</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六、Google 商家與肖像權合規 -->
+    <section id="compliance">
+      <div class="sec-head">
+        <div class="sec-kicker">COMPLIANCE &amp; LOCAL SEO</div>
+        <h2 class="sec-title">Google 地圖商家在地經營 ＆ 客戶肖像／個資授權鐵律</h2>
+        <p class="sec-desc">用真實服務累積在地搜尋曝光，同時保護客人隱私與公司商譽，徹底避免肖像權與個資法爭議。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Google 地圖商家檔案每週 10 分鐘動作</h3>
+          <ul>
+            <li><strong>基礎資訊一致</strong>：名稱「富元旅行社有限公司（羅東公正路門市）」、地址公正路 353 號 1 樓、電話 03-961-6980。</li>
+            <li><strong>每週三同步更新</strong>：將當週精選日本無文字風景照與近期確定出發梯次同步發佈至商家最新動態。</li>
+            <li><strong>自然邀請真實評價</strong>：於門市核對領取新護照、或團體返台第 3 天問候時禮貌邀請留下體驗評價（不違規買評或利誘）。</li>
+            <li><strong>48 小時內誠懇回覆</strong>：由家人或資深行政親自回覆，且嚴禁寫出旅客全名或私人行程細節。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>客戶肖像與個資授權防呆守則</h3>
+          <ul>
+            <li><strong>預設零客戶肖像</strong>：未確認書面授權前，領隊回傳社群素材一律只拍純自然風景、進房前空景房、餐食特寫與領隊本人。</li>
+            <li><strong>電子契約預設不勾選</strong>：線上定型化契約之「活動側拍公開授權」預設為不勾選，不影響任何參團權益。</li>
+            <li><strong>後台硬性攔截 (`social_safe`)</strong>：完團相簿只要含未授權團員照片，系統鎖定僅供該團私密回憶劇場留念，誤按推播社群直接回傳 403 拒絕。</li>
+            <li><strong>2 小時內無條件撤照</strong>：對話截圖須完全遮蔽頭像與全名；若客戶或家屬反映撤照，須於 2 小時內全平台下架。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>富元旅行社有限公司 FUHYUAN TRAVEL SERVICE CO.</strong> ｜ 交通部觀光署核准甲種旅行業（交觀甲第 5968 號・註冊編號 596800）</div>
+    <div style="margin-top:4px;">宜蘭縣羅東鎮公正路 353 號 1 樓（國立羅東高中正對面）｜ 電話 03-961-6980 ｜ 傳真 03-9610583 ｜ 官方 LINE @rcl4844i</div>
   </footer>
 
-  <script src="./static/storefront.js"></script>
+  <script>
+    function toggleFont() {
+      document.body.classList.toggle('large-font');
+      var btn = document.getElementById('btnFont');
+      btn.classList.toggle('active');
+      btn.textContent = document.body.classList.contains('large-font') ? '恢復標準字級' : '長輩大字閱讀';
+    }
+
+    function switchKitTab(name, btn) {
+      var panels = document.querySelectorAll('.tab-panel');
+      var btns = document.querySelectorAll('.tab-btn');
+      for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    var LINE_RESPONSES = [
+      {
+        user: '查看「近期確定開團」',
+        bot: '目前確定出發梯次：\n・12/24 九州由布院別府溫泉五日（已達門檻，最後 4 席｜早鳥 NT$41,800）\n・01/11 日本東北奧入瀨雪見五日（還差 2 人即成團｜早鳥 NT$46,800）\n可於官網免預付登記卡位，專人確認後再通知繳訂。',
+        tag: '自動貼標：關注確定出團'
+      },
+      {
+        user: '查看「精選路線與包團」',
+        bot: '富元四大日本慢旅路線（含羅東門市專車接送桃園機場規劃）：\n1. 九州熊本阿蘇由布院五日（早鳥 NT$43,800）\n2. 名古屋白川鄉合掌村五日（早鳥 NT$46,800）\n3. 東京富士山河口湖五日（早鳥 NT$42,800）\n4. 北海道函館洞爺小樽五日（早鳥 NT$49,800）\n滿 6 人即可獨立包團；20 人以上公會企業請直接留人數月份，老闆為您備妥 A/B 雙案簡報。',
+        tag: '自動貼標：日本深度與包團興趣'
+      },
+      {
+        user: '詢問「護照簽證與機票」',
+        bot: '羅東高中對面專人收件免北上：\n・成人晶片護照一般件：NT$1,700（未滿 14 歲 NT$1,300）\n・卡式台胞證：NT$1,700｜越南電子簽證：NT$1,500\n・向富元代訂國際機票：免費附贈《航點交通美食乾貨指南 PDF》，同單加辦護照再折 NT$100。',
+        tag: '自動貼標：證件機票需求'
+      },
+      {
+        user: '聯繫「羅東門市與專人」',
+        bot: '富元旅行社有限公司（1998 年羅東創立）\n・地址：宜蘭縣羅東鎮公正路 353 號 1 樓（國立羅東高中正對面）\n・市話專線：03-961-6980｜傳真：03-9610583\n・營業時間：週一至週五 09:00–18:30（週六採預約收件）\n您也可直接在此輸入語音或文字，專員將盡快回覆。',
+        tag: '已指派羅東門市專員跟進'
+      }
+    ];
+
+    function selectLineQuad(idx, btn) {
+      var quads = document.querySelectorAll('.line-quad');
+      for (var i = 0; i < quads.length; i++) quads[i].classList.remove('active');
+      btn.classList.add('active');
+      var item = LINE_RESPONSES[idx];
+      var chat = document.getElementById('lineChatBox');
+      chat.innerHTML =
+        '<div class="bubble-user">' + item.user + '</div>' +
+        '<div class="bubble-bot">' + item.bot.replace(/\n/g, '<br />') +
+        '<div class="tag-pill">' + item.tag + '</div></div>';
+    }
+
+    function copyText(id, btn) {
+      var text = document.getElementById(id).textContent;
+      var orig = btn.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = '已複製範本內容';
+          setTimeout(function() { btn.textContent = orig; }, 1600);
+        }).catch(function() {
+          fallbackCopy(text, btn, orig);
+        });
+      } else {
+        fallbackCopy(text, btn, orig);
+      }
+    }
+
+    function fallbackCopy(text, btn, orig) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      btn.textContent = '已複製範本內容';
+      setTimeout(function() { btn.textContent = orig; }, 1600);
+    }
+  </script>
 </body>
 </html>
